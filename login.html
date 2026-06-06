@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/login_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html">Fees</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="noticeboard.html">Notice Board</a>
+      <a href="Contact_page.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn active">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- LOGIN PAGE -->
+  <div class="login-page" id="loginPage">
+    <div class="login-container">
+
+      <!-- Left Branding Panel -->
+      <div class="login-left">
+        <div class="login-brand">
+          <img src="image/logo.png" alt="GGU">
+          <h2>Student Portal</h2>
+          <p>Access your admission status, fee receipts, notices and profile — all in one place.</p>
+        </div>
+        <ul class="login-features">
+          <li><i class="fa fa-circle-check"></i> View Admission Status</li>
+          <li><i class="fa fa-circle-check"></i> Download Fee Receipts</li>
+          <li><i class="fa fa-circle-check"></i> See Latest Notices</li>
+          <li><i class="fa fa-circle-check"></i> Manage Your Profile</li>
+        </ul>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="login-right">
+        <div class="tab-row">
+          <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+          <div class="ggu-form-group">
+            <label>Enrollment Number</label>
+            <div class="input-wrap">
+              <i class="fa fa-id-card"></i>
+              <input type="text" id="loginUID" placeholder="e.g. FCAB2101101001">
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="loginPass" placeholder="Enter your password">
+              <span class="toggle-pass" onclick="togglePass('loginPass',this)"><i class="fa fa-eye"></i></span>
+            </div>
+          </div>
+          <div class="form-row-inline">
+            <label class="remember-me"><input type="checkbox"> Remember me</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button class="btn-primary full-btn" onclick="doLogin()"><i class="fa fa-right-to-bracket"></i> Login</button>
+          <p class="demo-hint">Demo: UID <strong>FCAB2101101001</strong> | Password <strong>demo123</strong></p>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupForm" style="display:none">
+          <div class="ggu-form-group">
+            <label>Full Name</label>
+            <div class="input-wrap">
+              <i class="fa fa-user"></i>
+              <input type="text" placeholder="Your full name">
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Enrollment Number</label>
+            <div class="input-wrap">
+              <i class="fa fa-id-card"></i>
+              <input type="text" placeholder="e.g. FCAB2101101001">
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <i class="fa fa-envelope"></i>
+              <input type="email" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="signPass" placeholder="Create a password">
+              <span class="toggle-pass" onclick="togglePass('signPass',this)"><i class="fa fa-eye"></i></span>
+            </div>
+          </div>
+          <button class="btn-primary full-btn" onclick="alert('Registration submitted! Admin will verify your enrollment.')">
+            <i class="fa fa-user-plus"></i> Create Account
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (hidden until login) -->
+  <div class="login-page" id="dashboardPage" style="display:none; align-items:flex-start; padding-top:100px;">
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <div>
+          <h2>Welcome back, <span id="studentName">Rahul Patel</span> 👋</h2>
+          <p>BCA — 2021 Batch &nbsp;|&nbsp; Enrollment: FCAB2101101001</p>
+        </div>
+        <button class="btn-outline" onclick="doLogout()"><i class="fa fa-right-from-bracket"></i> Logout</button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="dash-stats">
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon blue"><i class="fa fa-graduation-cap"></i></div>
+          <div><span class="dash-stat-num">Semester 5</span><span class="dash-stat-label">Current Semester</span></div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon green"><i class="fa fa-circle-check"></i></div>
+          <div><span class="dash-stat-num">Approved</span><span class="dash-stat-label">Admission Status</span></div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon amber"><i class="fa fa-indian-rupee-sign"></i></div>
+          <div><span class="dash-stat-num">₹12,000</span><span class="dash-stat-label">Pending Fees</span></div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon red"><i class="fa fa-bell"></i></div>
+          <div><span class="dash-stat-num">3 New</span><span class="dash-stat-label">Notices</span></div>
+        </div>
+      </div>
+
+      <!-- Panels -->
+      <div class="dash-panels">
+
+        <!-- Profile -->
+        <div class="ggu-card dash-panel">
+          <h3><i class="fa fa-user-circle"></i> My Profile</h3>
+          <div class="profile-row"><span class="profile-label">Name</span> Rahul Patel</div>
+          <div class="profile-row"><span class="profile-label">Enrollment</span> FCAB2101101001</div>
+          <div class="profile-row"><span class="profile-label">Course</span> BCA</div>
+          <div class="profile-row"><span class="profile-label">Batch</span> 2021 – 2024</div>
+          <div class="profile-row"><span class="profile-label">Email</span> rahul@email.com</div>
+          <div class="profile-row"><span class="profile-label">Phone</span> +91 98765 43210</div>
+        </div>
+
+        <!-- Admission Status -->
+        <div class="ggu-card dash-panel">
+          <h3><i class="fa fa-timeline"></i> Admission Status</h3>
+          <div class="status-timeline">
+            <div class="status-step done">
+              <div class="step-dot"></div>
+              <div><strong>Application Submitted</strong><span>15 June 2021</span></div>
+            </div>
+            <div class="status-step done">
+              <div class="step-dot"></div>
+              <div><strong>Documents Verified</strong><span>20 June 2021</span></div>
+            </div>
+            <div class="status-step done">
+              <div class="step-dot"></div>
+              <div><strong>Fees Paid</strong><span>25 June 2021</span></div>
+            </div>
+            <div class="status-step done">
+              <div class="step-dot"></div>
+              <div><strong>Admission Confirmed</strong><span>1 July 2021</span></div>
+            </div>
+            <div class="status-step">
+              <div class="step-dot"></div>
+              <div><strong>Degree Awarded</strong><span>Expected May 2024</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fee Receipts -->
+        <div class="ggu-card dash-panel">
+          <h3><i class="fa fa-receipt"></i> Fee Receipts</h3>
+          <table class="dash-table">
+            <thead><tr><th>Semester</th><th>Amount</th><th>Date</th><th>Receipt</th></tr></thead>
+            <tbody>
+              <tr><td>Sem 1</td><td>₹18,000</td><td>Jul 2021</td><td><a href="#" class="notice-link"><i class="fa fa-download"></i> PDF</a></td></tr>
+              <tr><td>Sem 2</td><td>₹18,000</td><td>Jan 2022</td><td><a href="#" class="notice-link"><i class="fa fa-download"></i> PDF</a></td></tr>
+              <tr><td>Sem 3</td><td>₹18,000</td><td>Jul 2022</td><td><a href="#" class="notice-link"><i class="fa fa-download"></i> PDF</a></td></tr>
+              <tr><td>Sem 4</td><td>₹18,000</td><td>Jan 2023</td><td><a href="#" class="notice-link"><i class="fa fa-download"></i> PDF</a></td></tr>
+              <tr><td>Sem 5</td><td>⏳ Pending</td><td>—</td><td><a href="fees_page.html" class="btn-primary" style="padding:6px 14px;font-size:12px">Pay Now</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Notices -->
+        <div class="ggu-card dash-panel">
+          <h3><i class="fa fa-bell"></i> Latest Notices</h3>
+          <div class="notice-list">
+            <div class="notice-item">
+              <div><span class="badge badge-red">Urgent</span></div>
+              <p>Semester 5 examination form submission deadline: 15 December 2023.</p>
+              <small>📅 Dec 1, 2023 — Exam Dept.</small>
+            </div>
+            <div class="notice-item">
+              <div><span class="badge badge-blue">Event</span></div>
+              <p>Annual Tech Fest "TechnoGGU 2023" scheduled for 20–22 December.</p>
+              <small>📅 Nov 28, 2023 — Student Council</small>
+            </div>
+            <div class="notice-item">
+              <div><span class="badge badge-amber">Fees</span></div>
+              <p>Last date to pay Semester 5 fees without fine: 10 December 2023.</p>
+              <small>📅 Nov 25, 2023 — Accounts Dept.</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0; border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/shared.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.getElementById('loginForm').style.display  = tab==='login'  ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = tab==='signup' ? 'block' : 'none';
+      document.getElementById('loginTab').classList.toggle('active', tab==='login');
+      document.getElementById('signupTab').classList.toggle('active', tab==='signup');
+    }
+
+    function togglePass(id, el) {
+      const inp = document.getElementById(id);
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      el.innerHTML = isHidden ? '<i class="fa fa-eye-slash"></i>' : '<i class="fa fa-eye"></i>';
+    }
+
+    function doLogin() {
+      const uid  = document.getElementById('loginUID').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (uid === 'FCAB2101101001' && pass === 'demo123') {
+        document.getElementById('loginPage').style.display     = 'none';
+        document.getElementById('dashboardPage').style.display = 'flex';
+      } else {
+        alert('Invalid credentials. Use UID: FCAB2101101001 | Password: demo123');
+      }
+    }
+
+    function doLogout() {
+      document.getElementById('dashboardPage').style.display = 'none';
+      document.getElementById('loginPage').style.display     = 'flex';
+      document.getElementById('loginUID').value = '';
+      document.getElementById('loginPass').value = '';
+    }
+  </script>
+</body>
+</html>

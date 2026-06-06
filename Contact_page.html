@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/contact_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html">Fees</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="noticeboard.html">Notice Board</a>
+      <a href="Contact_page.html" class="active">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1><i class="fa fa-phone"></i> Contact Us</h1>
+    <p>Have a question? We'd love to hear from you. Send us a message and we'll respond promptly.</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="section-wrap" style="max-width:1100px">
+    <div class="contact-layout">
+
+      <!-- Info Cards -->
+      <div class="contact-info">
+        <div class="ggu-card contact-info-card">
+          <div class="ci-icon"><i class="fa fa-map-marker-alt"></i></div>
+          <div>
+            <h3>Visit Us</h3>
+            <p>Gokul Global University,<br>Sidhpur, Gujarat — 384151, India</p>
+          </div>
+        </div>
+        <div class="ggu-card contact-info-card">
+          <div class="ci-icon" style="background:#d1fae5;color:#065f46"><i class="fa fa-phone"></i></div>
+          <div>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210<br>+91 98765 43211</p>
+          </div>
+        </div>
+        <div class="ggu-card contact-info-card">
+          <div class="ci-icon" style="background:#fef3c7;color:#92400e"><i class="fa fa-envelope"></i></div>
+          <div>
+            <h3>Email Us</h3>
+            <p>info@ggu.ac.in<br>admissions@ggu.ac.in</p>
+          </div>
+        </div>
+        <div class="ggu-card contact-info-card">
+          <div class="ci-icon" style="background:#ede9fe;color:#7c3aed"><i class="fa fa-clock"></i></div>
+          <div>
+            <h3>Office Hours</h3>
+            <p>Mon – Sat: 9:00 AM – 5:00 PM<br>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="ggu-card" style="padding:40px;flex:1">
+        <h3 style="font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:24px">Send a Message</h3>
+        <form onsubmit="handleContact(event)">
+          <div class="ggu-form-group">
+            <label>Your Name</label>
+            <div class="input-wrap">
+              <i class="fa fa-user"></i>
+              <input type="text" placeholder="Enter your full name" required>
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <i class="fa fa-envelope"></i>
+              <input type="email" placeholder="Enter your email" required>
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Subject</label>
+            <div class="input-wrap">
+              <i class="fa fa-tag"></i>
+              <input type="text" placeholder="What is this regarding?">
+            </div>
+          </div>
+          <div class="ggu-form-group">
+            <label>Message</label>
+            <div class="input-wrap">
+              <i class="fa fa-comment" style="top:16px;transform:none"></i>
+              <textarea placeholder="Write your message here..." rows="5" style="padding-top:12px;resize:vertical"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">
+            <i class="fa fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/shared.js"></script>
+  <script>
+    function handleContact(e) {
+      e.preventDefault();
+      alert('Your message has been sent! The GGU team will get back to you within 24 hours.');
+    }
+  </script>
+</body>
+</html>

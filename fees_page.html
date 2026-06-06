@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Pay Fees — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/fees_style.CSS">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html" class="active">Fees</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="noticeboard.html">Notice Board</a>
+      <a href="Contact_page.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1><i class="fa fa-credit-card"></i> Online Fee Payment</h1>
+    <p>Pay your semester fees quickly and securely through our online portal.</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="section-wrap" style="max-width:680px">
+    <div class="ggu-card" style="padding:40px">
+
+      <div class="ggu-form-group">
+        <label>Select Course</label>
+        <div class="input-wrap">
+          <i class="fa fa-graduation-cap"></i>
+          <select id="course">
+            <option value="">Select your course</option>
+            <option value="bca">BCA 2021–2022 Batch</option>
+            <option value="bscit">BSC-IT 2021–2022 Batch</option>
+            <option value="bscca">BSC CA &amp; IT 2021–2022 Batch</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ggu-form-group">
+        <label>Enrollment Number (Last 2 Digits)</label>
+        <div class="input-wrap">
+          <i class="fa fa-list-ol"></i>
+          <input type="number" id="uid" placeholder="e.g. 01 (from FCAB2101101001)" min="1" max="99">
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;padding:0">
+          Example: FCAB2101101001 → enter <strong>01</strong>
+        </p>
+      </div>
+
+      <button class="btn-primary" onclick="getStudentInfo()" style="margin-bottom:28px">
+        <i class="fa fa-search"></i> Get Student Info
+      </button>
+
+      <div id="studentInfo" style="display:none">
+        <div class="fees-info-row">
+          <div class="ggu-form-group" style="flex:1">
+            <label>Student Name</label>
+            <div class="input-wrap">
+              <i class="fa fa-user"></i>
+              <p id="demo" class="fees-display-field"></p>
+            </div>
+          </div>
+        </div>
+        <div class="ggu-form-group">
+          <label>Pending Fees</label>
+          <div class="input-wrap">
+            <i class="fa fa-indian-rupee-sign"></i>
+            <p id="demo1" class="fees-display-field"></p>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="sendmail()" style="width:100%;justify-content:center">
+          <i class="fa fa-lock"></i> Pay Fees Securely
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/fees_script.js"></script>
+  <script src="javascript/shared.js"></script>
+  <script>
+    function getStudentInfo() {
+      const uid = document.getElementById('uid').value;
+      const course = document.getElementById('course').value;
+      if (!course || !uid) { alert('Please select a course and enter your UID digits.'); return; }
+      // Call existing fees_script function if defined, else fallback
+      if (typeof getInputValue === 'function') {
+        getInputValue();
+      } else {
+        document.getElementById('demo').textContent  = 'Student #' + uid + ' (Demo)';
+        document.getElementById('demo1').textContent = '₹18,000 — Semester 5';
+      }
+      document.getElementById('studentInfo').style.display = 'block';
+    }
+    function sendmail() {
+      alert('Payment processed successfully! Receipt will be sent to your registered email. — Team GGU');
+    }
+  </script>
+</body>
+</html>

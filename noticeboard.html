@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice Board — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/noticeboard_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html">Fees</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="noticeboard.html" class="active">Notice Board</a>
+      <a href="Contact_page.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1><i class="fa fa-bell"></i> Notice Board</h1>
+    <p>Stay up-to-date with all announcements, events and important notices from GGU.</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="section-wrap">
+    <div class="notice-page">
+
+      <!-- Filters -->
+      <div class="notice-filters" id="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="exam">Exams</button>
+        <button class="filter-btn" data-filter="fees">Fees</button>
+        <button class="filter-btn" data-filter="event">Events</button>
+        <button class="filter-btn" data-filter="admission">Admission</button>
+        <button class="filter-btn" data-filter="holiday">Holiday</button>
+      </div>
+
+      <!-- Notices Grid -->
+      <div class="notices-grid" id="noticesGrid">
+
+        <div class="notice-card ggu-card urgent" data-category="exam">
+          <div class="notice-header">
+            <span class="badge badge-red">🔴 Urgent</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Dec 1, 2023</span>
+          </div>
+          <h3>Semester 5 Examination Form Submission</h3>
+          <p>All students of Semester 5 must submit their exam forms by 15 December 2023. Late submissions will attract a fine of ₹200. Forms are available at the admin office.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-building"></i> Exam Department</span>
+            <a href="#" class="notice-link">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="event">
+          <div class="notice-header">
+            <span class="badge badge-blue">Event</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Nov 28, 2023</span>
+          </div>
+          <h3>Annual Tech Fest — TechnoGGU 2023</h3>
+          <p>The Annual Tech Fest "TechnoGGU 2023" is scheduled for 20–22 December 2023. Register your teams for hackathon, coding contest, and project exhibition before 10 December.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-users"></i> Student Council</span>
+            <a href="#" class="notice-link">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="fees">
+          <div class="notice-header">
+            <span class="badge badge-amber">Fees</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Nov 25, 2023</span>
+          </div>
+          <h3>Semester 5 Fees — Last Date Reminder</h3>
+          <p>Students are reminded that the last date to pay Semester 5 fees without a late fine is 10 December 2023. Payment can be made online via the Fees portal.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-building"></i> Accounts Department</span>
+            <a href="fees_page.html" class="notice-link">Pay Now <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="admission">
+          <div class="notice-header">
+            <span class="badge badge-green">Admission</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Nov 20, 2023</span>
+          </div>
+          <h3>Admissions Open for 2024–25 Academic Year</h3>
+          <p>Applications are now open for BCA, BSC-IT and BSC CA&IT programmes for the 2024–25 academic year. Merit-based scholarships available for top performers.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-building"></i> Admissions Office</span>
+            <a href="Admission_page.html" class="notice-link">Apply Now <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="holiday">
+          <div class="notice-header">
+            <span class="badge" style="background:#ede9fe;color:#7c3aed">Holiday</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Nov 15, 2023</span>
+          </div>
+          <h3>Winter Holiday Schedule 2023–24</h3>
+          <p>The college will remain closed from 25 December 2023 to 1 January 2024 for winter holidays. Regular classes will resume on 2 January 2024.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-building"></i> Administration</span>
+            <a href="#" class="notice-link">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="event">
+          <div class="notice-header">
+            <span class="badge badge-blue">Event</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Nov 10, 2023</span>
+          </div>
+          <h3>Guest Lecture: Industry Trends in AI &amp; ML</h3>
+          <p>A guest lecture by Mr. Arjun Mehta (Senior Engineer, TCS) on "Career Opportunities in Artificial Intelligence and Machine Learning" — 5 December 2023, 10:00 AM, Auditorium.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-chalkboard-user"></i> Training &amp; Placement</span>
+            <a href="#" class="notice-link">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="exam">
+          <div class="notice-header">
+            <span class="badge badge-red">Exam</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Nov 5, 2023</span>
+          </div>
+          <h3>Internal Assessment Schedule — Semester 5</h3>
+          <p>Internal assessments for Semester 5 will be held from 15–20 November 2023. Timetable has been posted on the department notice board and college website.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-building"></i> Exam Department</span>
+            <a href="#" class="notice-link">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="notice-card ggu-card" data-category="admission">
+          <div class="notice-header">
+            <span class="badge badge-green">Admission</span>
+            <span class="notice-date"><i class="fa fa-calendar"></i> Oct 30, 2023</span>
+          </div>
+          <h3>Scholarship Announcement — Merit Based</h3>
+          <p>Top 5 students from each course will receive a 30% tuition fee waiver for the next semester. Results will be declared by 15 November 2023 based on Semester 4 results.</p>
+          <div class="notice-footer">
+            <span class="notice-dept"><i class="fa fa-building"></i> Scholarship Committee</span>
+            <a href="#" class="notice-link">Read More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/shared.js"></script>
+  <script>
+    // Filter logic
+    document.getElementById('filters').addEventListener('click', function(e) {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.notice-card').forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

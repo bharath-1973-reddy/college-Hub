@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/faculty_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html">Fees</a>
+      <a href="faculty.html" class="active">Faculty</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="noticeboard.html">Notice Board</a>
+      <a href="Contact_page.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1><i class="fa fa-chalkboard-user"></i> Our Faculty</h1>
+    <p>Meet the dedicated educators who shape the future of technology at GGU.</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="section-wrap">
+
+    <!-- Department Filter -->
+    <div class="notice-filters" id="deptFilters" style="margin-bottom:36px">
+      <button class="filter-btn active" data-dept="all">All Departments</button>
+      <button class="filter-btn" data-dept="bca">BCA</button>
+      <button class="filter-btn" data-dept="bscit">BSC-IT</button>
+      <button class="filter-btn" data-dept="bscca">BSC CA &amp; IT</button>
+      <button class="filter-btn" data-dept="admin">Administration</button>
+    </div>
+
+    <!-- Faculty Grid -->
+    <div class="faculty-grid" id="facultyGrid">
+
+      <div class="ggu-card faculty-card" data-dept="admin">
+        <div class="faculty-avatar hod">PS
+          <span class="hod-badge"><i class="fa fa-star"></i> HOD</span>
+        </div>
+        <div class="faculty-info">
+          <h3>Dr. Pravin Shah</h3>
+          <span class="faculty-designation">Head of Department</span>
+          <span class="badge badge-blue">Administration</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> Computer Science</span>
+            <span><i class="fa fa-envelope"></i> pravin.shah@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10001</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="bca">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#1a56db,#2563eb)">AM</div>
+        <div class="faculty-info">
+          <h3>Prof. Anjali Mehta</h3>
+          <span class="faculty-designation">Associate Professor</span>
+          <span class="badge badge-green">BCA</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> BCA Department</span>
+            <span><i class="fa fa-envelope"></i> anjali.mehta@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10002</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="bca">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">RD</div>
+        <div class="faculty-info">
+          <h3>Mr. Rajesh Desai</h3>
+          <span class="faculty-designation">Assistant Professor</span>
+          <span class="badge badge-green">BCA</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> BCA Department</span>
+            <span><i class="fa fa-envelope"></i> rajesh.desai@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10003</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="bscit">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">SP</div>
+        <div class="faculty-info">
+          <h3>Dr. Sneha Patel</h3>
+          <span class="faculty-designation">Associate Professor</span>
+          <span class="badge" style="background:#ede9fe;color:#7c3aed">BSC-IT</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> BSC-IT Department</span>
+            <span><i class="fa fa-envelope"></i> sneha.patel@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10004</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="bscit">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#b45309,#f59e0b)">NK</div>
+        <div class="faculty-info">
+          <h3>Mr. Nitin Kumar</h3>
+          <span class="faculty-designation">Assistant Professor</span>
+          <span class="badge" style="background:#ede9fe;color:#7c3aed">BSC-IT</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> BSC-IT Department</span>
+            <span><i class="fa fa-envelope"></i> nitin.kumar@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10005</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="bscca">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#be123c,#f43f5e)">PV</div>
+        <div class="faculty-info">
+          <h3>Prof. Pooja Vora</h3>
+          <span class="faculty-designation">Associate Professor</span>
+          <span class="badge badge-red">BSC CA &amp; IT</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> BSC CA &amp; IT Dept.</span>
+            <span><i class="fa fa-envelope"></i> pooja.vora@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10006</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="bscca">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#065f46,#10b981)">MJ</div>
+        <div class="faculty-info">
+          <h3>Mr. Manan Joshi</h3>
+          <span class="faculty-designation">Assistant Professor</span>
+          <span class="badge badge-red">BSC CA &amp; IT</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> BSC CA &amp; IT Dept.</span>
+            <span><i class="fa fa-envelope"></i> manan.joshi@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10007</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggu-card faculty-card" data-dept="admin">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#334155,#64748b)">KS</div>
+        <div class="faculty-info">
+          <h3>Mrs. Kavita Solanki</h3>
+          <span class="faculty-designation">Administrative Officer</span>
+          <span class="badge badge-blue">Administration</span>
+          <div class="faculty-meta">
+            <span><i class="fa fa-building"></i> Administration</span>
+            <span><i class="fa fa-envelope"></i> kavita.solanki@ggu.ac.in</span>
+            <span><i class="fa fa-phone"></i> +91 98765 10008</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/shared.js"></script>
+  <script>
+    document.getElementById('deptFilters').addEventListener('click', function(e) {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('#deptFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const dept = btn.dataset.dept;
+      document.querySelectorAll('.faculty-card').forEach(card => {
+        card.style.display = (dept === 'all' || card.dataset.dept === dept) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

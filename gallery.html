@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/gallery_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html">Fees</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="noticeboard.html">Notice Board</a>
+      <a href="Contact_page.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1><i class="fa fa-images"></i> Campus Gallery</h1>
+    <p>Glimpses of life, events and achievements at Gokul Global University.</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="section-wrap">
+
+    <!-- Category Filters -->
+    <div class="notice-filters" id="galleryFilters" style="margin-bottom:36px">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="campus">Campus</button>
+      <button class="filter-btn" data-cat="events">Events &amp; Fests</button>
+      <button class="filter-btn" data-cat="sports">Sports</button>
+      <button class="filter-btn" data-cat="labs">Classrooms &amp; Labs</button>
+    </div>
+
+    <!-- Gallery Masonry Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- Campus Photos -->
+      <div class="gallery-item" data-cat="campus">
+        <img src="image/cm1.jfif" alt="Campus Environment">
+        <div class="gallery-overlay"><span><i class="fa fa-leaf"></i> Campus Environment</span></div>
+      </div>
+
+      <div class="gallery-item gallery-item--wide" data-cat="campus">
+        <img src="image/cm2.jfif" alt="College Community">
+        <div class="gallery-overlay"><span><i class="fa fa-users"></i> College Community</span></div>
+      </div>
+
+      <div class="gallery-item" data-cat="campus">
+        <img src="image/cm3.jfif" alt="Academic Blocks">
+        <div class="gallery-overlay"><span><i class="fa fa-school"></i> Academic Blocks</span></div>
+      </div>
+
+      <!-- Events -->
+      <div class="gallery-item gallery-item--tall" data-cat="events">
+        <img src="image/auditorium.jfif" alt="Annual Day">
+        <div class="gallery-overlay"><span><i class="fa fa-microphone"></i> Annual Day Ceremony</span></div>
+      </div>
+
+      <div class="gallery-item" data-cat="events">
+        <img src="image/cm1.jfif" alt="Tech Fest">
+        <div class="gallery-overlay"><span><i class="fa fa-laptop-code"></i> TechnoGGU 2023</span></div>
+      </div>
+
+      <div class="gallery-item gallery-item--wide" data-cat="events">
+        <img src="image/cm2.jfif" alt="Cultural Fest">
+        <div class="gallery-overlay"><span><i class="fa fa-music"></i> Cultural Fest 2023</span></div>
+      </div>
+
+      <!-- Sports -->
+      <div class="gallery-item" data-cat="sports">
+        <img src="image/cm3.jfif" alt="Cricket">
+        <div class="gallery-overlay"><span><i class="fa fa-baseball-bat-ball"></i> Inter-College Cricket</span></div>
+      </div>
+
+      <div class="gallery-item gallery-item--wide" data-cat="sports">
+        <img src="image/cm1.jfif" alt="Sports Day">
+        <div class="gallery-overlay"><span><i class="fa fa-trophy"></i> Annual Sports Day</span></div>
+      </div>
+
+      <div class="gallery-item" data-cat="sports">
+        <img src="image/cm2.jfif" alt="Basketball">
+        <div class="gallery-overlay"><span><i class="fa fa-basketball"></i> Basketball Tournament</span></div>
+      </div>
+
+      <!-- Classrooms & Labs -->
+      <div class="gallery-item gallery-item--wide" data-cat="labs">
+        <img src="image/cm3.jfif" alt="Computer Lab">
+        <div class="gallery-overlay"><span><i class="fa fa-desktop"></i> Computer Lab</span></div>
+      </div>
+
+      <div class="gallery-item" data-cat="labs">
+        <img src="image/auditorium.jfif" alt="Seminar Hall">
+        <div class="gallery-overlay"><span><i class="fa fa-chalkboard"></i> Seminar Hall</span></div>
+      </div>
+
+      <div class="gallery-item" data-cat="labs">
+        <img src="image/cm1.jfif" alt="Smart Classroom">
+        <div class="gallery-overlay"><span><i class="fa fa-tv"></i> Smart Classroom</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()"><i class="fa fa-xmark"></i></button>
+    <img id="lbImg" src="" alt="">
+    <p id="lbCaption"></p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/shared.js"></script>
+  <script>
+    // Filter
+    document.getElementById('galleryFilters').addEventListener('click', function(e) {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('#galleryFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+
+    // Lightbox
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const img = this.querySelector('img');
+        const cap = this.querySelector('.gallery-overlay span');
+        document.getElementById('lbImg').src = img.src;
+        document.getElementById('lbCaption').textContent = cap ? cap.textContent : '';
+        document.getElementById('lightbox').classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

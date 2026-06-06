@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Form — GGU</title>
+  <link rel="shortcut icon" href="image/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/admission_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ggu-nav">
+    <a href="index.html" class="nav-logo"><img src="image/logo.png" alt="GGU Logo"></a>
+    <div class="nav-center" id="navCenter">
+      <a href="index.html">Home</a>
+      <a href="Admission_page.html" class="active">Admission</a>
+      <a href="index.html#course_call">Courses</a>
+      <a href="fees_page.html">Fees</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="noticeboard.html">Notice Board</a>
+      <a href="Contact_page.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search...">
+        <i class="fa fa-search search-icon"></i>
+      </div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <a href="login.html" class="nav-login-btn">Student Login</a>
+      <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1><i class="fa fa-pen-to-square"></i> Admission Form</h1>
+    <p>Fill in your details to apply for BCA, BSC-IT or BSC CA &amp; IT at Gokul Global University.</p>
+  </div>
+
+  <!-- FORM SECTION -->
+  <div class="section-wrap" style="max-width:700px">
+    <div class="ggu-card" style="padding:40px">
+
+      <form onsubmit="handleSubmit(event)">
+
+        <div class="ggu-form-group">
+          <label>Your Name</label>
+          <div class="input-wrap">
+            <i class="fa fa-user"></i>
+            <input type="text" placeholder="Enter your full name" required>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa fa-envelope"></i>
+            <input type="email" placeholder="Enter your email ID" required>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Phone Number</label>
+          <div class="input-wrap">
+            <i class="fa fa-phone"></i>
+            <input type="tel" placeholder="Enter your mobile number" required>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Gender</label>
+          <div class="input-wrap">
+            <i class="fa fa-venus-mars"></i>
+            <select required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Date of Birth</label>
+          <div class="input-wrap">
+            <i class="fa fa-calendar"></i>
+            <input type="date" required>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Course</label>
+          <div class="input-wrap">
+            <i class="fa fa-graduation-cap"></i>
+            <select required>
+              <option value="">Select a course</option>
+              <option>BCA</option>
+              <option>BSC-IT</option>
+              <option>BSC CA &amp; IT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>12th Marksheet (PDF/Image)</label>
+          <div class="input-wrap">
+            <i class="fa fa-file-arrow-up"></i>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" required style="padding-left:42px">
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="admPass" placeholder="Create a portal password">
+            <span class="toggle-pass" onclick="toggleAdmPass()"><i class="fa fa-eye"></i></span>
+          </div>
+        </div>
+
+        <div class="ggu-form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <i class="fa fa-lock"></i>
+            <input type="password" placeholder="Re-enter your password">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:10px">
+          <button type="submit" class="btn-primary" style="flex:1;justify-content:center">
+            <i class="fa fa-paper-plane"></i> Register Now
+          </button>
+          <button type="reset" class="btn-outline" style="flex:0 0 auto">
+            <i class="fa fa-rotate-left"></i> Clear
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ggu-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;">
+      Made with <span style="color:#ef4444">&#10084;</span> by Jaydipsinh Solanki &nbsp;|&nbsp; &copy; 2024 Gokul Global University
+    </div>
+  </footer>
+
+  <script src="javascript/shared.js"></script>
+  <script>
+    function toggleAdmPass() {
+      const inp = document.getElementById('admPass');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thank you for applying to GGU! We will review your application and contact you shortly.');
+    }
+  </script>
+</body>
+</html>
